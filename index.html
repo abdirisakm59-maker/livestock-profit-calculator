@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d32">
+<meta name="description" content="A simple livestock trading profit calculator.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<title>Livestock Profit Calculator</title>
+<style>
+:root{--green:#173d32;--mint:#e8f2ec;--ink:#17211c;--muted:#68756d;--line:#e1e8e3;--bg:#f5f7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+main{max-width:520px;margin:auto;padding:14px 14px 32px}
+header{background:var(--green);color:white;border-radius:20px;padding:22px 19px;margin-bottom:16px}
+h1{font-size:25px;line-height:1.15;margin:8px 0 5px}header p{margin:0;color:#d5e6dc;font-size:13px}
+.tag{font-size:11px;letter-spacing:.08em;color:#d5e6dc}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0}
+h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:650;margin:13px 0 6px}
+input,select{width:100%;min-height:48px;border:1px solid #d7e0da;border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.segment{display:flex;gap:7px}.segment button{flex:1;background:#f0f4f1;color:var(--ink);border:1px solid var(--line);padding:12px 8px;border-radius:10px;font-weight:600}.segment button.active{background:var(--mint);border-color:#6b9c7d;color:var(--green)}
+.actions{display:flex;gap:9px;margin:16px 0}.actions button,.primary{border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:15px;min-height:50px}
+.primary{background:var(--green);color:white;width:100%}.secondary{background:#edf2ee;color:var(--green);flex:1}
+.progress{display:flex;gap:5px;margin:12px 0}.progress i{height:5px;background:#dce5df;border-radius:8px;flex:1}.progress i.on{background:#32805a}
+.summary{background:var(--green);color:white;border-radius:16px;padding:18px;margin-top:15px}.summary .muted{color:#d5e6dc;font-size:13px}.big{font-size:29px;font-weight:800;margin:5px 0 12px;overflow-wrap:anywhere}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.kpi{background:#f1f5f2;padding:13px;border-radius:12px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{display:block;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff30;font-size:13px}.row:last-child{border:0}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 3px}.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:28px}}
+</style></head>
+<body><main>
+<header><div class="tag">MOBILE BUSINESS TOOL · VERSION 1.0</div><h1>Livestock Profit Calculator</h1><p>Xisaabiyaha Faa'iidada Ganacsiga Xoolaha</p></header>
+<div style="display:flex;justify-content:space-between;align-items:center"><strong id="stepTitle">01 — Iibsiga Xoolaha</strong><span id="stepCount" style="font-size:12px;color:#68756d">Tallaabada 1 / 3</span></div>
+<div class="progress"><i class="on"></i><i></i><i></i></div>
+<section class="card step" id="step0">
+<h2>Macluumaadka Iibsiga</h2><p class="sub">Purchase Information</p>
+<label>Magaca ganacsiga</label><input id="batch" value="Ganacsiga Xoolaha 01">
+<label>Nooca xoolaha</label><select id="animal"><option>Geel</option><option>Lo'</option><option>Ari</option><option>Ido</option><option>Digaag</option><option>Kale</option></select>
+<label>Tirada xoolaha la soo iibsaday</label><input id="qty" type="number" min="1" value="100">
+<label>Habka qiimaha iibsiga</label><div class="segment" data-for="pm"><button class="active" data-v="per">Xoolo kasta</button><button data-v="total">Wadarta</button></div>
+<label id="buyLabel">Qiimaha xoolo kasta (USD)</label><input id="buy" type="number" min="0" value="150">
+<label>Lacagta</label><select id="currency"><option>USD</option><option>SOS</option><option>KES</option><option>ETB</option></select>
+</section>
+<section class="card step hidden" id="step1">
+<h2>Kharashaadka Hawlgalka</h2><p class="sub">Operating Expenses — geli wadarta kharash kasta</p>
+<div class="grid"><div><label>Quudin (Feed)</label><input id="feed" type="number" min="0" value="500"></div><div><label>Caafimaad (Veterinary)</label><input id="vet" type="number" min="0" value="100"></div><div><label>Gaadiid (Transport)</label><input id="transport" type="number" min="0" value="300"></div><div><label>Shaqaale (Labor)</label><input id="labor" type="number" min="0" value="0"></div></div>
+<label>Kharashaad kale (Other expenses)</label><input id="other" type="number" min="0" value="100">
+<div class="kpi" style="margin-top:14px"><small>Wadarta kharashaadka hawlgalka</small><strong id="opTotal">USD 1,000.00</strong></div>
+</section>
+<section class="card step hidden" id="step2">
+<h2>Macluumaadka Iibka</h2><p class="sub">Sales Information</p>
+<label>Tirada xoolaha la iibiyey</label><input id="sold" type="number" min="0" value="100">
+<label>Habka qiimaha iibka</label><div class="segment" data-for="sm"><button class="active" data-v="per">Xoolo kasta</button><button data-v="total">Wadarta</button></div>
+<label id="sellLabel">Qiimaha iibka xoolo kasta (USD)</label><input id="sell" type="number" min="0" value="180">
+<div class="kpi" style="margin-top:14px"><small>Xoolaha haray</small><strong id="remaining">0</strong></div>
+</section>
+<div class="actions"><button class="secondary" id="back" disabled>Dib u noqo</button><button class="primary" id="next">Sii wad →</button></div>
+<section id="results" class="hidden">
+<div class="summary"><div class="muted">Faa'iidada saafiga ah · Net Profit / Loss</div><div class="big" id="profit">USD 2,000.00</div><div id="status" style="font-size:12px;font-weight:750">FAA'IIDO</div>
+<div class="row"><span>Dakhliga iibka</span><b id="revenue"></b></div><div class="row"><span>Wadarta kharashka</span><b id="totalCost"></b></div></div>
+<div class="kpis"><div class="kpi"><small>Profit Margin</small><strong id="margin"></strong></div><div class="kpi"><small>ROI</small><strong id="roi"></strong></div><div class="kpi"><small>Faa'iido / xoolo la iibiyey</small><strong id="perAnimal"></strong></div><div class="kpi"><small>Break-even / xoolo</small><strong id="breakEven"></strong></div></div>
+<div class="card"><h2>Faahfaahinta xisaabta</h2><div class="row"><span>Maalgashiga iibsiga</span><b id="investment"></b></div><div class="row"><span>Kharashaadka hawlgalka</span><b id="operating"></b></div><div class="row"><span>Tirada xoolaha haray</span><b id="left"></b></div></div>
+<button class="primary" id="copy">Nuqul ka samee warbixinta</button><button class="primary" style="margin-top:9px;background:#e8f0eb;color:#173d32" id="reset">Bilow ganacsi cusub</button>
+</section>
+<p class="note">Xogta prototype-kan waxay ku shaqaysaa browser-ka qalabkaaga. Xisaabtu waxay u qaadanaysaa in dhammaan kharashaadka ganacsiga lagu daboolayo iibka la diiwaangeliyey. Xogta si toos ah looma diro server.</p>
+</main>
+<script>
+let step=0,pm='per',sm='per',lastReport='';
+const $=id=>document.getElementById(id),v=id=>Math.max(0,Number($(id).value)||0),cur=()=> $('currency').value;
+const money=x=>cur()+' '+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function expenses(){return ['feed','vet','transport','labor','other'].reduce((a,id)=>a+v(id),0)}
+function investment(){return pm==='per'?v('qty')*v('buy'):v('buy')}
+function revenue(){return sm==='per'?v('sold')*v('sell'):v('sell')}
+function showStep(){document.querySelectorAll('.step').forEach((el,i)=>el.classList.toggle('hidden',i!==step));$('results').classList.add('hidden');$('stepTitle').textContent=['01 — Iibsiga Xoolaha','02 — Kharashaadka','03 — Iibka Xoolaha'][step];$('stepCount').textContent=`Tallaabada ${step+1} / 3`;document.querySelectorAll('.progress i').forEach((el,i)=>el.classList.toggle('on',i<=step));$('back').disabled=step===0;$('next').textContent=step===2?'Xisaabi faa’iidada':'Sii wad →';}
+document.querySelectorAll('.segment').forEach(group=>group.addEventListener('click',e=>{if(!e.target.dataset.v)return;group.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));if(group.dataset.for==='pm')pm=e.target.dataset.v;else sm=e.target.dataset.v;updateLabels()}));
+function updateLabels(){$('buyLabel').textContent=(pm==='per'?'Qiimaha xoolo kasta':'Wadarta qiimaha iibsiga')+' ('+cur()+')';$('sellLabel').textContent=(sm==='per'?'Qiimaha iibka xoolo kasta':'Wadarta lacagta iibka')+' ('+cur()+')';$('opTotal').textContent=money(expenses());$('remaining').textContent=Math.max(0,v('qty')-v('sold'))}
+['feed','vet','transport','labor','other','qty','sold','buy','sell','currency'].forEach(id=>$(id).addEventListener('input',updateLabels));
+$('back').onclick=()=>{step=Math.max(0,step-1);showStep()};
+$('next').onclick=()=>{if(step<2){step++;showStep();return}calculate()};
+function calculate(){let q=v('qty'),s=v('sold'),cost=investment()+expenses(),rev=revenue(),profit=rev-cost;if(q<=0||s<=0||s>q||v('sell')<=0){alert('Fadlan hubi tirada xoolaha iyo qiimaha iibka. Tirada la iibiyey kama badnaan karto tirada la iibsaday.');return}
+$('profit').textContent=money(profit);$('profit').style.color=profit>=0?'#b8f0c5':'#ffbaba';$('status').textContent=profit>=0?'FAA’IIDO · PROFIT':'KHASAARE · LOSS';$('revenue').textContent=money(rev);$('totalCost').textContent=money(cost);$('margin').textContent=(rev?profit/rev*100:0).toFixed(2)+'%';$('roi').textContent=(cost?profit/cost*100:0).toFixed(2)+'%';$('perAnimal').textContent=money(profit/s);$('breakEven').textContent=money(cost/s);$('investment').textContent=money(investment());$('operating').textContent=money(expenses());$('left').textContent=q-s;$('results').classList.remove('hidden');$('next').classList.add('hidden');$('back').classList.add('hidden');lastReport=`${$('batch').value}\nNooca: ${$('animal').value}\nLa iibsaday: ${q}\nLa iibiyey: ${s}\nDakhliga: ${money(rev)}\nWadarta kharashka: ${money(cost)}\nFaa'iidada saafiga ah: ${money(profit)}\nProfit margin: ${(rev?profit/rev*100:0).toFixed(2)}%\nROI: ${(cost?profit/cost*100:0).toFixed(2)}%`;}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastReport);$('copy').textContent='Waa la koobiyeeyay ✓'}catch(e){alert(lastReport)}};
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(el=>{if(el.id==='batch')el.value='Ganacsiga cusub';else if(el.type==='number')el.value='0'});$('qty').value='100';$('buy').value='150';$('feed').value='500';$('vet').value='100';$('transport').value='300';$('other').value='100';$('sold').value='100';$('sell').value='180';step=0;$('next').classList.remove('hidden');$('back').classList.remove('hidden');showStep();updateLabels()};
+showStep();updateLabels();
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(console.error));
+}
+</script>
+</body></html>
